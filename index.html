@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Constellation Law - Federal Defense Attorneys</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <style>
+      @import url("https://fonts.googleapis.com/css?family=Poppins:300,700,800|Roboto:500,400,300|Inter:400");
+    </style>
+    <link href="tailwind.css" rel="stylesheet" />
+    <link href="tailwind.css" rel="stylesheet" />
+    <script>
+      (function() {
+        if (!sessionStorage.getItem('session_start')) {
+          sessionStorage.setItem('session_start', new Date().toISOString());
+        }
+
+        const pageLoadTime = new Date().toISOString();
+        sessionStorage.setItem('page_load_time', pageLoadTime);
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const hasUTMParams = urlParams.has('utm_source') || urlParams.has('utm_medium') ||
+                            urlParams.has('utm_campaign') || urlParams.has('utm_term') ||
+                            urlParams.has('utm_content');
+
+        if (hasUTMParams) {
+          const utmData = {
+            utm_source: urlParams.get('utm_source') || '',
+            utm_medium: urlParams.get('utm_medium') || '',
+            utm_campaign: urlParams.get('utm_campaign') || '',
+            utm_term: urlParams.get('utm_term') || '',
+            utm_content: urlParams.get('utm_content') || '',
+            timestamp: pageLoadTime
+          };
+          sessionStorage.setItem('utm_params', JSON.stringify(utmData));
+        }
+
+        const hasAdIDs = urlParams.has('gclid') || urlParams.has('fbclid') || urlParams.has('msclkid');
+        if (hasAdIDs) {
+          const adData = {
+            gclid: urlParams.get('gclid') || '',
+            fbclid: urlParams.get('fbclid') || '',
+            msclkid: urlParams.get('msclkid') || '',
+            timestamp: pageLoadTime
+          };
+          sessionStorage.setItem('ad_click_ids', JSON.stringify(adData));
+        }
+
+        if (document.referrer) {
+          sessionStorage.setItem('original_referrer', document.referrer);
+        }
+
+        sessionStorage.setItem('landing_page', window.location.href);
+
+        window.addEventListener('beforeunload', function() {
+          const sessionEnd = new Date().toISOString();
+          sessionStorage.setItem('session_end', sessionEnd);
+        });
+
+        const debugMode = urlParams.get('debug') === 'true' || urlParams.get('tracking_debug') === '1';
+        if (debugMode) {
+          console.log('%c[Attribution Tracking] Debug Mode Enabled', 'color: #4CAF50; font-weight: bold;');
+          console.log('Page Load Time:', pageLoadTime);
+          console.log('Session Start:', sessionStorage.getItem('session_start'));
+          console.log('Landing Page:', window.location.href);
+          console.log('Referrer:', document.referrer || '(none)');
+          console.log('UTM Parameters:', hasUTMParams ? JSON.parse(sessionStorage.getItem('utm_params')) : 'None');
+          console.log('Ad Click IDs:', hasAdIDs ? JSON.parse(sessionStorage.getItem('ad_click_ids')) : 'None');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="./src/index.tsx"></script>
+  </body>
+</html>
